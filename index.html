@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superheroes No. 1</title>
+  <style>
+    :root {
+      --ink: #14110f;
+      --paper: #f3ead3;
+      --sheet: #fffaf0;
+      --caption: #ffd23f;
+      --line: 4px solid var(--ink);
+      --drop: 8px 8px 0 var(--ink);
+      --dots: radial-gradient(var(--ink) 1.2px, transparent 1.6px) 0 0 / 9px 9px;
+      --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Narrow", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+      padding: clamp(0.75rem, 3vw, 2.5rem);
+    }
+
+    h1, h2, nav, dt, .number, .strip {
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 400;
+    }
+
+    .page {
+      max-width: 72rem;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .cover, .panel, nav a {
+      border: var(--line);
+      box-shadow: var(--drop);
+      background: var(--sheet);
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1rem, 4vw, 3rem);
+      background: var(--caption);
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 55%;
+      background: var(--dots);
+      opacity: 0.35;
+      mask-image: linear-gradient(to right, transparent, #000);
+    }
+    h1 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(3rem, 15vw, 11rem);
+      line-height: 0.85;
+      text-shadow: 0.04em 0.04em 0 #ff4d3d, 0.08em 0.08em 0 var(--ink);
+      color: var(--sheet);
+      -webkit-text-stroke: 2px var(--ink);
+    }
+    .strip {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.2rem 0.8rem;
+      background: var(--ink);
+      color: var(--sheet);
+      font-size: 1.1rem;
+      transform: rotate(-1.5deg);
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      padding: 0;
+      list-style: none;
+    }
+    nav a {
+      display: block;
+      padding: 0.2rem 0.9rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--hue);
+      color: var(--ink);
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    .panels {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.25rem;
+    }
+    .panel {
+      grid-column: span 3;
+      display: flex;
+      flex-direction: column;
+      scroll-margin-top: 1rem;
+    }
+    .panel:nth-child(4n + 1) { grid-column: span 4; }
+    .panel:nth-child(4n + 2) { grid-column: span 2; }
+    .panel:nth-child(4n + 3) { grid-column: span 2; }
+    .panel:nth-child(4n + 4) { grid-column: span 4; }
+    .panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .band {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 9rem;
+      padding: 0.75rem 1rem;
+      border-bottom: var(--line);
+      background: var(--dots), var(--hue);
+      background-blend-mode: soft-light;
+    }
+    .number {
+      font-size: 6rem;
+      line-height: 0.8;
+      color: transparent;
+      -webkit-text-stroke: 3px var(--ink);
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 0.95;
+      text-align: right;
+    }
+    .alias {
+      align-self: flex-start;
+      margin: -0.9rem 0 0 1rem;
+      padding: 0.1rem 0.7rem;
+      border: 3px solid var(--ink);
+      background: var(--caption);
+      font-style: italic;
+      transform: rotate(-2deg);
+      position: relative;
+    }
+    .story {
+      padding: 1rem 1rem 0;
+      font-size: 1.1rem;
+      flex: 1;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: 0.75rem 1.25rem;
+      padding: 1rem;
+    }
+    dt {
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      font-style: italic;
+      text-align: right;
+    }
+
+    nav a:hover, nav a:focus-visible, .panel:target {
+      translate: -3px -3px;
+      box-shadow: 11px 11px 0 var(--ink);
+    }
+    a:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      nav a, .panel { transition: translate 120ms, box-shadow 120ms; }
+    }
+    @media (max-width: 46rem) {
+      .panel:nth-child(n) { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="cover">
+      <h1>Super<br>heroes</h1>
+      <p class="strip">No. 1 / five heroes / who they are and what they can do</p>
+    </header>
+
+    <nav aria-label="Heroes"><ul></ul></nav>
+
+    <main class="panels"></main>
+
+    <footer><p>To be continued...</p></footer>
+  </div>
+
+  <template id="link">
+    <li><a data-field="name"></a></li>
+  </template>
+
+  <template id="panel">
+    <article class="panel">
+      <div class="band">
+        <span class="number" aria-hidden="true" data-field="number"></span>
+        <h2 data-field="name"></h2>
+      </div>
+      <p class="alias" data-field="alias"></p>
+      <p class="story" data-field="story"></p>
+      <dl>
+        <div><dt>Powers</dt><dd data-field="powers"></dd></div>
+        <div><dt>Weakness</dt><dd data-field="weakness"></dd></div>
+        <div><dt>First seen</dt><dd data-field="year"></dd></div>
+      </dl>
+    </article>
+  </template>
+
+  <script>
+    const heroes = [
+      {
+        name: "Superman",
+        alias: "Clark Kent",
+        hue: "#4d9bff",
+        story: "The last son of the planet Krypton, raised on a farm in Kansas. By day he is a reporter, the rest of the time he guards the city of Metropolis.",
+        powers: "Flight, great strength, heat vision, X-ray vision",
+        weakness: "Kryptonite",
+        year: 1938
+      },
+      {
+        name: "Batman",
+        alias: "Bruce Wayne",
+        hue: "#9aa3b5",
+        story: "A rich man from Gotham City who lost his parents as a child and trained himself to fight crime. He has no superpowers at all.",
+        powers: "Detective skills, martial arts, gadgets",
+        weakness: "He is an ordinary human",
+        year: 1939
+      },
+      {
+        name: "Wonder Woman",
+        alias: "Diana Prince",
+        hue: "#ff5d73",
+        story: "An Amazon princess from the hidden island of Themyscira. She left home to bring peace to the world of people.",
+        powers: "Strength, speed, the Lasso of Truth",
+        weakness: "Her trust in people",
+        year: 1941
+      },
+      {
+        name: "Spider-Man",
+        alias: "Peter Parker",
+        hue: "#ff7a3d",
+        story: "A student from New York bitten by a radioactive spider. He learned the hard way that great power brings great responsibility.",
+        powers: "Wall-crawling, spider-sense, agility, web-shooters",
+        weakness: "His double life puts his family and friends in danger",
+        year: 1962
+      },
+      {
+        name: "Iron Man",
+        alias: "Tony Stark",
+        hue: "#5fd0a8",
+        story: "An inventor and the head of Stark Industries. He built a suit of armour to escape captivity and went on to defend the world in it.",
+        powers: "Armoured suit: flight, strength, repulsor beams",
+        weakness: "Without the suit he is an ordinary human",
+        year: 1963
+      }
+    ];
+
+    const stamp = (template, hero) => {
+      const copy = document.getElementById(template).content.cloneNode(true);
+      copy.querySelectorAll("[data-field]").forEach((element) => {
+        element.textContent = hero[element.dataset.field];
+      });
+      copy.firstElementChild.style.setProperty("--hue", hero.hue);
+      return copy;
+    };
+
+    const list = document.querySelector("nav ul");
+    const panels = document.querySelector(".panels");
+
+    heroes.forEach((hero, index) => {
+      const anchor = hero.name.toLowerCase().replace(/[^a-z]+/g, "-");
+      const numbered = { ...hero, number: String(index + 1).padStart(2, "0") };
+
+      const link = stamp("link", numbered);
+      link.querySelector("a").href = `#${anchor}`;
+      list.append(link);
+
+      const panel = stamp("panel", numbered);
+      panel.firstElementChild.id = anchor;
+      panels.append(panel);
+    });
+  </script>
+</body>
+</html>
