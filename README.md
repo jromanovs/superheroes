@@ -1,6 +1,6 @@
 # superheroes
 
-<https://jromanovs.github.io/superheroes/>
+<https://jromanovs.github.io/superheroes/> shows `index.html`, the static page.
 
 Built with Bootstrap 6.0.0-alpha.2 and Bootstrap Icons 1.13.2 from the
 jsDelivr CDN: grid, cards, nav pills, badges, icons and utility classes. No
@@ -9,11 +9,12 @@ variables.
 
 ## Flask
 
-The folder `myproject` holds two Flask applications:
+The folder `myproject` holds two Flask applications, `hello.py` and
+`superheroes.py`:
 
-- `hello.py`: the hello world application from the Flask quickstart;
+- `hello.py`: the hello world application from the Flask quickstart.
 - `superheroes.py`: the same page served by Flask. The five heroes are data
-  in `superheroes.py`.
+  in this file.
 - `heroes.py`: the blueprint `heroes`. It gives every hero a page of its own
   (`/heroes/spider-man`) and the list of heroes to every template.
 - `templates/heroes/`: `layout.html` is the shared design, `card.html` the
@@ -27,3 +28,5 @@ python3 -m venv .venv
 pip install -r requirements.txt
 flask --app superheroes run
 ```
+
+`flask --app hello run` starts the hello world application instead.
