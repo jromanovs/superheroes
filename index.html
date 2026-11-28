@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Superheroes No. 1</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
   <style>
     :root {
@@ -140,7 +141,7 @@
   </div>
 
   <template id="link">
-    <li class="nav-item"><a class="nav-link" data-field="name"></a></li>
+    <li class="nav-item"><a class="nav-link"><i class="bi" data-icon aria-hidden="true"></i><span data-field="name"></span></a></li>
   </template>
 
   <template id="panel">
@@ -148,7 +149,7 @@
       <article class="card h-100">
         <div class="card-header flex-row justify-content-between align-items-end gap-3">
           <span class="number" aria-hidden="true" data-field="number"></span>
-          <h2 class="text-end mb-0" data-field="name"></h2>
+          <h2 class="text-end mb-0"><i class="bi" data-icon aria-hidden="true"></i> <span data-field="name"></span></h2>
         </div>
         <span class="alias badge align-self-start ms-3 fs-md fw-normal fst-italic" data-field="alias"></span>
         <div class="card-body">
@@ -156,9 +157,9 @@
         </div>
         <div class="card-body flex-grow-0">
           <dl class="row row-cols-1 sm:row-cols-3 g-3 mb-0">
-            <div class="col"><dt>Powers</dt><dd class="mb-0" data-field="powers"></dd></div>
-            <div class="col"><dt>Weakness</dt><dd class="mb-0" data-field="weakness"></dd></div>
-            <div class="col"><dt>First seen</dt><dd class="mb-0" data-field="year"></dd></div>
+            <div class="col"><dt><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Powers</dt><dd class="mb-0" data-field="powers"></dd></div>
+            <div class="col"><dt><i class="bi bi-heartbreak-fill" aria-hidden="true"></i> Weakness</dt><dd class="mb-0" data-field="weakness"></dd></div>
+            <div class="col"><dt><i class="bi bi-book-half" aria-hidden="true"></i> First seen</dt><dd class="mb-0" data-field="year"></dd></div>
           </dl>
         </div>
       </article>
@@ -171,6 +172,7 @@
         name: "Superman",
         alias: "Clark Kent",
         hue: "#4d9bff",
+        icon: "shield-shaded",
         story: "The last son of the planet Krypton, raised on a farm in Kansas. By day he is a reporter, the rest of the time he guards the city of Metropolis.",
         powers: "Flight, great strength, heat vision, X-ray vision",
         weakness: "Kryptonite",
@@ -180,6 +182,7 @@
         name: "Batman",
         alias: "Bruce Wayne",
         hue: "#9aa3b5",
+        icon: "moon-stars-fill",
         story: "A rich man from Gotham City who lost his parents as a child and trained himself to fight crime. He has no superpowers at all.",
         powers: "Detective skills, martial arts, gadgets",
         weakness: "He is an ordinary human",
@@ -189,6 +192,7 @@
         name: "Wonder Woman",
         alias: "Diana Prince",
         hue: "#ff5d73",
+        icon: "star-fill",
         story: "An Amazon princess from the hidden island of Themyscira. She left home to bring peace to the world of people.",
         powers: "Strength, speed, the Lasso of Truth",
         weakness: "Her trust in people",
@@ -198,6 +202,7 @@
         name: "Spider-Man",
         alias: "Peter Parker",
         hue: "#ff7a3d",
+        icon: "bug-fill",
         story: "A student from New York bitten by a radioactive spider. He learned the hard way that great power brings great responsibility.",
         powers: "Wall-crawling, spider-sense, agility, web-shooters",
         weakness: "His double life puts his family and friends in danger",
@@ -207,6 +212,7 @@
         name: "Iron Man",
         alias: "Tony Stark",
         hue: "#5fd0a8",
+        icon: "cpu-fill",
         story: "An inventor and the head of Stark Industries. He built a suit of armour to escape captivity and went on to defend the world in it.",
         powers: "Armoured suit: flight, strength, repulsor beams",
         weakness: "Without the suit he is an ordinary human",
@@ -220,6 +226,9 @@
       const copy = document.getElementById(template).content.cloneNode(true);
       copy.querySelectorAll("[data-field]").forEach((element) => {
         element.textContent = hero[element.dataset.field];
+      });
+      copy.querySelectorAll("[data-icon]").forEach((element) => {
+        element.classList.add(`bi-${hero.icon}`);
       });
       copy.firstElementChild.style.setProperty("--hue", hero.hue);
       return copy;
