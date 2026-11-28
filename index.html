@@ -4,51 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Superheroes No. 1</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous">
   <style>
     :root {
       --ink: #14110f;
       --paper: #f3ead3;
       --sheet: #fffaf0;
       --caption: #ffd23f;
-      --line: 4px solid var(--ink);
       --drop: 8px 8px 0 var(--ink);
       --dots: radial-gradient(var(--ink) 1.2px, transparent 1.6px) 0 0 / 9px 9px;
       --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Narrow", sans-serif;
+
+      --bs-body-bg: var(--paper);
+      --bs-body-color: var(--ink);
+      --bs-body-font-family: Georgia, "Times New Roman", serif;
+      --bs-border-width: 4px;
+      --bs-border-color: var(--ink);
+      --bs-border-radius: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; }
-
-    body {
-      font: 1rem/1.5 Georgia, "Times New Roman", serif;
-      color: var(--ink);
-      background: var(--paper);
-      padding: clamp(0.75rem, 3vw, 2.5rem);
-    }
-
-    h1, h2, nav, dt, .number, .strip {
+    h1, h2, dt, .nav, .number, .strip {
       font-family: var(--display);
       text-transform: uppercase;
       letter-spacing: 0.03em;
       font-weight: 400;
     }
 
-    .page {
-      max-width: 72rem;
-      margin: 0 auto;
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    .cover, .panel, nav a {
-      border: var(--line);
+    .cover, .card, .nav-link {
+      border: var(--bs-border-width) solid var(--ink);
       box-shadow: var(--drop);
-      background: var(--sheet);
     }
 
     .cover {
       position: relative;
       overflow: hidden;
-      padding: clamp(1rem, 4vw, 3rem);
       background: var(--caption);
     }
     .cover::after {
@@ -59,70 +51,45 @@
       opacity: 0.35;
       mask-image: linear-gradient(to right, transparent, #000);
     }
-    h1 {
+    .cover > * {
       position: relative;
       z-index: 1;
+    }
+    h1 {
       font-size: clamp(3rem, 15vw, 11rem);
       line-height: 0.85;
-      text-shadow: 0.04em 0.04em 0 #ff4d3d, 0.08em 0.08em 0 var(--ink);
       color: var(--sheet);
+      text-shadow: 0.04em 0.04em 0 #ff4d3d, 0.08em 0.08em 0 var(--ink);
       -webkit-text-stroke: 2px var(--ink);
     }
     .strip {
-      position: relative;
-      z-index: 1;
-      display: inline-block;
-      margin-top: 1.5rem;
-      padding: 0.2rem 0.8rem;
       background: var(--ink);
       color: var(--sheet);
-      font-size: 1.1rem;
       transform: rotate(-1.5deg);
     }
 
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      padding: 0;
-      list-style: none;
+    .nav {
+      --bs-nav-link-color: var(--ink);
+      --bs-nav-link-hover-color: var(--ink);
+      --bs-nav-link-padding-y: 0.2rem;
+      --bs-nav-link-font-size: 1.2rem;
+      --bs-nav-pills-border-radius: 0;
     }
-    nav a {
-      display: block;
-      padding: 0.2rem 0.9rem;
-      box-shadow: 4px 4px 0 var(--ink);
+    .nav-link {
       background: var(--hue);
-      color: var(--ink);
-      font-size: 1.2rem;
-      text-decoration: none;
+      box-shadow: 4px 4px 0 var(--ink);
     }
 
-    .panels {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1.25rem;
+    .card {
+      --bs-card-bg: var(--sheet);
+      --bs-card-border-radius: 0;
+      --bs-card-inner-border-radius: 0;
+      --bs-card-border-color: var(--ink);
+      --bs-card-border-width: var(--bs-border-width);
+      --bs-card-cap-bg: transparent;
     }
-    .panel {
-      grid-column: span 3;
-      display: flex;
-      flex-direction: column;
-      scroll-margin-top: 1rem;
-    }
-    .panel:nth-child(4n + 1) { grid-column: span 4; }
-    .panel:nth-child(4n + 2) { grid-column: span 2; }
-    .panel:nth-child(4n + 3) { grid-column: span 2; }
-    .panel:nth-child(4n + 4) { grid-column: span 4; }
-    .panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-    .band {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
+    .card-header {
       min-height: 9rem;
-      padding: 0.75rem 1rem;
-      border-bottom: var(--line);
       background: var(--dots), var(--hue);
       background-blend-mode: soft-light;
     }
@@ -132,44 +99,18 @@
       color: transparent;
       -webkit-text-stroke: 3px var(--ink);
     }
-    h2 {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      line-height: 0.95;
-      text-align: right;
-    }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 0.95; }
     .alias {
-      align-self: flex-start;
-      margin: -0.9rem 0 0 1rem;
-      padding: 0.1rem 0.7rem;
+      margin-top: -0.9rem;
       border: 3px solid var(--ink);
       background: var(--caption);
-      font-style: italic;
+      color: var(--ink);
       transform: rotate(-2deg);
-      position: relative;
     }
-    .story {
-      padding: 1rem 1rem 0;
-      font-size: 1.1rem;
-      flex: 1;
-    }
-    dl {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-      gap: 0.75rem 1.25rem;
-      padding: 1rem;
-    }
-    dt {
-      border-bottom: 2px solid var(--ink);
-      margin-bottom: 0.2rem;
-      font-size: 0.95rem;
-    }
+    dt { border-bottom: 2px solid var(--ink); }
 
-    footer {
-      font-style: italic;
-      text-align: right;
-    }
-
-    nav a:hover, nav a:focus-visible, .panel:target {
+    [id] { scroll-margin-top: 1rem; }
+    .nav-link:hover, .nav-link:focus-visible, :target > .card {
       translate: -3px -3px;
       box-shadow: 11px 11px 0 var(--ink);
     }
@@ -177,45 +118,46 @@
 
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      nav a, .panel { transition: translate 120ms, box-shadow 120ms; }
-    }
-    @media (max-width: 46rem) {
-      .panel:nth-child(n) { grid-column: 1 / -1; }
+      .nav-link, .card { transition: translate 120ms, box-shadow 120ms; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="cover">
-      <h1>Super<br>heroes</h1>
-      <p class="strip">No. 1 / five heroes / who they are and what they can do</p>
+  <div class="container-xl py-4 vstack gap-4">
+    <header class="cover p-4 p-lg-5">
+      <h1 class="mb-4">Super<br>heroes</h1>
+      <p class="strip d-inline-block px-3 py-1 mb-0 fs-5">No. 1 / five heroes / who they are and what they can do</p>
     </header>
 
-    <nav aria-label="Heroes"><ul></ul></nav>
+    <nav aria-label="Heroes"><ul class="nav nav-pills gap-3"></ul></nav>
 
-    <main class="panels"></main>
+    <main class="row g-4"></main>
 
-    <footer><p>To be continued...</p></footer>
+    <footer class="text-end fst-italic"><p>To be continued...</p></footer>
   </div>
 
   <template id="link">
-    <li><a data-field="name"></a></li>
+    <li class="nav-item"><a class="nav-link" data-field="name"></a></li>
   </template>
 
   <template id="panel">
-    <article class="panel">
-      <div class="band">
-        <span class="number" aria-hidden="true" data-field="number"></span>
-        <h2 data-field="name"></h2>
-      </div>
-      <p class="alias" data-field="alias"></p>
-      <p class="story" data-field="story"></p>
-      <dl>
-        <div><dt>Powers</dt><dd data-field="powers"></dd></div>
-        <div><dt>Weakness</dt><dd data-field="weakness"></dd></div>
-        <div><dt>First seen</dt><dd data-field="year"></dd></div>
-      </dl>
-    </article>
+    <div class="col-12">
+      <article class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-end gap-3">
+          <span class="number" aria-hidden="true" data-field="number"></span>
+          <h2 class="card-title text-end mb-0" data-field="name"></h2>
+        </div>
+        <span class="alias badge align-self-start ms-3 fs-6 fw-normal fst-italic" data-field="alias"></span>
+        <div class="card-body">
+          <p class="card-text fs-5" data-field="story"></p>
+        </div>
+        <dl class="card-body row row-cols-1 row-cols-sm-3 g-3 mt-0 mb-0 flex-grow-0">
+          <div class="col"><dt>Powers</dt><dd class="mb-0" data-field="powers"></dd></div>
+          <div class="col"><dt>Weakness</dt><dd class="mb-0" data-field="weakness"></dd></div>
+          <div class="col"><dt>First seen</dt><dd class="mb-0" data-field="year"></dd></div>
+        </dl>
+      </article>
+    </div>
   </template>
 
   <script>
@@ -267,6 +209,8 @@
       }
     ];
 
+    const widths = [8, 4, 4, 8];
+
     const stamp = (template, hero) => {
       const copy = document.getElementById(template).content.cloneNode(true);
       copy.querySelectorAll("[data-field]").forEach((element) => {
@@ -276,12 +220,13 @@
       return copy;
     };
 
-    const list = document.querySelector("nav ul");
-    const panels = document.querySelector(".panels");
+    const list = document.querySelector(".nav");
+    const panels = document.querySelector("main");
 
     heroes.forEach((hero, index) => {
       const anchor = hero.name.toLowerCase().replace(/[^a-z]+/g, "-");
       const numbered = { ...hero, number: String(index + 1).padStart(2, "0") };
+      const alone = index === heroes.length - 1 && index % 2 === 0;
 
       const link = stamp("link", numbered);
       link.querySelector("a").href = `#${anchor}`;
@@ -289,6 +234,7 @@
 
       const panel = stamp("panel", numbered);
       panel.firstElementChild.id = anchor;
+      panel.firstElementChild.classList.add(`col-lg-${alone ? 12 : widths[index % widths.length]}`);
       panels.append(panel);
     });
   </script>
