@@ -7,7 +7,7 @@
       <span class="number" aria-hidden="true">{{ "%02d" | format(number) }}</span>
       <h2 class="text-end mb-0">{{ icon(hero.icon) }} <span>{{ hero.name }}</span></h2>
     </div>
-    <span class="alias badge align-self-start ms-3 fs-md fw-normal fst-italic">{{ hero.alias }}</span>
+    <a class="alias badge align-self-start ms-3 fs-md fw-normal fst-italic text-decoration-none" href="{{ url_for("heroes.unmask", alias=hero.alias | slug) }}">{{ hero.alias }}</a>
     <div class="card-body">
       <p class="fs-lg mb-0">{{ hero.story }}</p>
     </div>

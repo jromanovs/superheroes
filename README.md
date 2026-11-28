@@ -16,7 +16,9 @@ The folder `myproject` holds two Flask applications, `hello.py` and
 - `superheroes.py`: the same page served by Flask. The five heroes are data
   in this file.
 - `heroes.py`: the blueprint `heroes`. It gives every hero a page of its own
-  (`/heroes/spider-man`) and the list of heroes to every template.
+  (`/heroes/spider-man`) and the list of heroes to every template. An
+  address with the hero's other name (`/heroes/alias/peter-parker`) redirects
+  to the hero's page.
 - `templates/heroes/`: `layout.html` is the shared design, `card.html` the
   card of one hero; `all.html` and `one.html` are the two pages built from
   them.
