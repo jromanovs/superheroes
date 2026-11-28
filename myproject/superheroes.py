@@ -1,5 +1,7 @@
 from flask import Flask, render_template
 
+from heroes import heroes_bp
+
 app = Flask(__name__)
 
 HEROES = [
@@ -55,7 +57,10 @@ HEROES = [
     },
 ]
 
+app.config["HEROES"] = HEROES
+app.register_blueprint(heroes_bp)
+
 
 @app.route("/")
-def heroes():
-    return render_template("superheroes.html", heroes=HEROES)
+def home():
+    return render_template("heroes/all.html")

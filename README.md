@@ -13,8 +13,12 @@ The folder `myproject` holds two Flask applications:
 
 - `hello.py`: the hello world application from the Flask quickstart;
 - `superheroes.py`: the same page served by Flask. The five heroes are data
-  in `superheroes.py`, the cards are built by the template
-  `templates/superheroes.html`.
+  in `superheroes.py`.
+- `heroes.py`: the blueprint `heroes`. It gives every hero a page of its own
+  (`/heroes/spider-man`) and the list of heroes to every template.
+- `templates/heroes/`: `layout.html` is the shared design, `card.html` the
+  card of one hero; `all.html` and `one.html` are the two pages built from
+  them.
 
 ```sh
 cd myproject

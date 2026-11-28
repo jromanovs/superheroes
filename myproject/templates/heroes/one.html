@@ -1,0 +1,8 @@
+{% extends "heroes/layout.html" %}
+{% from "heroes/card.html" import panel %}
+
+{% block title %}{{ hero.name }} - Superheroes No. 1{% endblock %}
+
+{% block panels %}
+{{ panel(hero, number, 12) }}
+{% endblock %}

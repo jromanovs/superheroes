@@ -1,0 +1,23 @@
+{% macro icon(name) %}<i class="bi bi-{{ name }}" aria-hidden="true"></i>{% endmacro %}
+
+{% macro panel(hero, number, width) %}
+<div class="col-12 lg:col-{{ width }}" style="--hue: {{ hero.hue }}">
+  <article class="card h-100">
+    <div class="card-header flex-row justify-content-between align-items-end gap-3">
+      <span class="number" aria-hidden="true">{{ "%02d" | format(number) }}</span>
+      <h2 class="text-end mb-0">{{ icon(hero.icon) }} <span>{{ hero.name }}</span></h2>
+    </div>
+    <span class="alias badge align-self-start ms-3 fs-md fw-normal fst-italic">{{ hero.alias }}</span>
+    <div class="card-body">
+      <p class="fs-lg mb-0">{{ hero.story }}</p>
+    </div>
+    <div class="card-body flex-grow-0">
+      <dl class="row row-cols-1 sm:row-cols-3 g-3 mb-0">
+        <div class="col"><dt>{{ icon("lightning-charge-fill") }} Powers</dt><dd class="mb-0">{{ hero.powers }}</dd></div>
+        <div class="col"><dt>{{ icon("heartbreak-fill") }} Weakness</dt><dd class="mb-0">{{ hero.weakness }}</dd></div>
+        <div class="col"><dt>{{ icon("book-half") }} First seen</dt><dd class="mb-0">{{ hero.year }}</dd></div>
+      </dl>
+    </div>
+  </article>
+</div>
+{% endmacro %}

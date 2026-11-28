@@ -1,0 +1,9 @@
+{% extends "heroes/layout.html" %}
+{% from "heroes/card.html" import panel %}
+
+{% block panels %}
+{% set widths = [8, 4, 4, 8] %}
+{% for hero in heroes %}
+{{ panel(hero, loop.index, 12 if loop.last and loop.index is odd else widths[loop.index0 % 4]) }}
+{% endfor %}
+{% endblock %}
