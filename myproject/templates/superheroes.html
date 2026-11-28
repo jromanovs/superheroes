@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superheroes No. 1</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --ink: #14110f;
+      --paper: #f3ead3;
+      --sheet: #fffaf0;
+      --caption: #ffd23f;
+      --drop: 8px 8px 0 var(--ink);
+      --dots: radial-gradient(var(--ink) 1.2px, transparent 1.6px) 0 0 / 9px 9px;
+      --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Narrow", sans-serif;
+
+      color-scheme: light;
+      --bs-bg-body: var(--paper);
+      --bs-fg-body: var(--ink);
+      --bs-body-font-family: Georgia, "Times New Roman", serif;
+      --bs-border-width: 4px;
+      --bs-border-color: var(--ink);
+    }
+
+    h1, h2, dt, .nav, .number, .strip {
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 400;
+    }
+
+    .cover, .card, .nav-link {
+      border: var(--bs-border-width) solid var(--ink);
+      border-radius: 0;
+      box-shadow: var(--drop);
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      background: var(--caption);
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 55%;
+      background: var(--dots);
+      opacity: 0.35;
+      mask-image: linear-gradient(to right, transparent, #000);
+    }
+    .cover > * {
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      font-size: clamp(3rem, 15vw, 11rem);
+      line-height: 0.85;
+      color: var(--sheet);
+      text-shadow: 0.04em 0.04em 0 #ff4d3d, 0.08em 0.08em 0 var(--ink);
+      -webkit-text-stroke: 2px var(--ink);
+    }
+    .strip {
+      background: var(--ink);
+      color: var(--sheet);
+      transform: rotate(-1.5deg);
+    }
+
+    .nav {
+      --bs-nav-link-color: var(--ink);
+      --bs-nav-link-hover-color: var(--ink);
+      --bs-nav-link-padding-y: 0.2rem;
+      --bs-nav-pills-bg: transparent;
+      --bs-nav-pills-padding: 0;
+      --bs-nav-gap: 1rem;
+    }
+    .nav-link {
+      font-size: 1.2rem;
+      background: var(--hue);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .card {
+      --bs-card-bg: var(--sheet);
+      --bs-card-border-radius: 0;
+      --bs-card-inner-border-radius: 0;
+      --bs-card-border-color: var(--ink);
+      --bs-card-border-width: var(--bs-border-width);
+      --bs-card-cap-bg: transparent;
+      --bs-card-group-margin: 0;
+    }
+    .card-header {
+      min-height: 9rem;
+      background: var(--dots), var(--hue);
+      background-blend-mode: soft-light;
+    }
+    .number {
+      font-size: 6rem;
+      line-height: 0.8;
+      color: transparent;
+      -webkit-text-stroke: 3px var(--ink);
+    }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 0.95; }
+    .alias {
+      --bs-badge-border-radius: 0;
+      margin-top: -0.9rem;
+      border: 3px solid var(--ink);
+      background: var(--caption);
+      color: var(--ink);
+      transform: rotate(-2deg);
+    }
+    dt { border-bottom: 2px solid var(--ink); }
+    .bi-spider::before {
+      content: "";
+      width: 1em;
+      height: 1em;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='10.2' rx='2.7' ry='3.3'/%3E%3Ccircle cx='8' cy='5.6' r='1.8'/%3E%3Cpath d='M6.6 6.2 4.2 4.6 3.4 1.6M6.4 7.2 3.2 6.6 1.2 4.4M6.4 8.2 3 9 1 11.4M6.6 9.2 4.2 11.2 3.6 14.6M9.4 6.2 11.8 4.6 12.6 1.6M9.6 7.2 12.8 6.6 14.8 4.4M9.6 8.2 13 9 15 11.4M9.4 9.2 11.8 11.2 12.4 14.6' fill='none' stroke='black' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    [id] { scroll-margin-top: 1rem; }
+    .nav-link:hover, .nav-link:focus-visible, :target > .card {
+      translate: -3px -3px;
+      box-shadow: 11px 11px 0 var(--ink);
+    }
+    a:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .nav-link, .card { transition: translate 120ms, box-shadow 120ms; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4 vstack gap-4">
+    <header class="cover p-4 lg:p-5">
+      <h1 class="mb-4">Super<br>heroes</h1>
+      <p class="strip d-inline-block px-3 py-1 mb-0 fs-lg">No. 1 / five heroes / who they are and what they can do</p>
+    </header>
+
+    <nav aria-label="Heroes">
+      <ul class="nav nav-pills flex-wrap">
+        {% for hero in heroes %}
+        <li class="nav-item"><a class="nav-link" href="#{{ hero.name | lower | replace(" ", "-") }}" style="--hue: {{ hero.hue }}"><i class="bi bi-{{ hero.icon }}" aria-hidden="true"></i><span>{{ hero.name }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <main class="row g-4">
+      {% set widths = [8, 4, 4, 8] %}
+      {% for hero in heroes %}
+      <div class="col-12 lg:col-{{ 12 if loop.last and loop.index is odd else widths[loop.index0 % 4] }}" id="{{ hero.name | lower | replace(" ", "-") }}" style="--hue: {{ hero.hue }}">
+        <article class="card h-100">
+          <div class="card-header flex-row justify-content-between align-items-end gap-3">
+            <span class="number" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
+            <h2 class="text-end mb-0"><i class="bi bi-{{ hero.icon }}" aria-hidden="true"></i> <span>{{ hero.name }}</span></h2>
+          </div>
+          <span class="alias badge align-self-start ms-3 fs-md fw-normal fst-italic">{{ hero.alias }}</span>
+          <div class="card-body">
+            <p class="fs-lg mb-0">{{ hero.story }}</p>
+          </div>
+          <div class="card-body flex-grow-0">
+            <dl class="row row-cols-1 sm:row-cols-3 g-3 mb-0">
+              <div class="col"><dt><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Powers</dt><dd class="mb-0">{{ hero.powers }}</dd></div>
+              <div class="col"><dt><i class="bi bi-heartbreak-fill" aria-hidden="true"></i> Weakness</dt><dd class="mb-0">{{ hero.weakness }}</dd></div>
+              <div class="col"><dt><i class="bi bi-book-half" aria-hidden="true"></i> First seen</dt><dd class="mb-0">{{ hero.year }}</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </main>
+
+    <footer class="text-end fst-italic"><p>To be continued...</p></footer>
+  </div>
+</body>
+</html>
